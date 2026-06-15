@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Bhineka - Etika Pancasila</title>
+    <link rel="stylesheet" href="sytles.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-title">
+                <h1>Website Bhineka Tunggal Ika</h1>
+                <p>Etika Pancasila</p>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- TAMPILAN AREA UTAMA VIDEO (DARI FOTO CONTOH) -->
+        <span class="section-tag">MEDIA PEMBELAJARAN — SILA II & IV</span>
+        <h2 class="section-title" style="font-size: 28px; font-weight: 800;">Video Etika & Fenomena</h2>
+        <div class="title-line"></div>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Upload video fenomena etika bermedia sosial di kampus.</p>
+
+        <!-- PLAYER UTAMA DI HALAMAN DEPAN -->
+        <div class="video-list" style="border-radius: 12px; overflow: hidden; margin-bottom: 24px;">
+            <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0; background: #000;">
+                <video id="mainPagePlayer" controls style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;">
+                    <source src="WhatsApp Video 2026-06-15 at 07.02.22.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung pemutaran video ini.
+                </video>
+            </div>
+        </div>
+
+        <!-- BOX DESKRIPSI VIDEO -->
+        <div style="background: #fff5f5; border: 1px solid #fee2e2; border-radius: 8px; padding: 20px; margin-bottom: 40px;">
+            <span style="font-size: 11px; font-weight: 700; color: var(--primary-red); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 6px;">Deskripsi Video</span>
+            <p style="font-size: 14px; color: #334155; line-height: 1.6; font-style: italic; margin: 0;">
+                Video ini menggambarkan fenomena nyata di lingkungan kampus — mengenai pelanggaran etika bermedia sosial digital. Tindakan asal ketik tanpa filter ini secara langsung melanggar nilai Sila II Pancasila tentang Kemanusiaan yang Adil dan Beradab serta merusak ruang diskusi sehat yang esensinya diatur pada Sila IV. Nilai Moral: Bijaklah dalam menyaring ketikan sebelum dikirim ke ruang publik digital.
+            </p>
+        </div>
+
+
+        <!-- BAGIAN DAFTAR VIDEO BAWAHAN -->
+        <span class="section-tag">Daftar Video — 1 Video </span>
+        <div class="video-list">
+            <div class="video-list-header">Media Video Klip</div>
+            <div class="video-item">
+                <div class="video-info-wrapper">
+                    <div class="play-icon-box">▶</div>
+                    <div class="video-text-meta">
+                        <h4>Fenomena 1 — Satu Ketikan, Dua Pelanggaran</h4>
+                        <p>Video ini menggambarkan pelanggaran etika bermedia sosial di lingkungan kampus (Sila 2 & Sila 4).</p>
+                    </div>
+                </div>
+                <div class="video-buttons">
+                    <button class="btn-desc">Deskripsi</button>
+                    <!-- Tombol Play memicu fungsi pop-up modal -->
+                    <button class="btn-play" onclick="bukaVideo()">▶ Play</button>
+                </div>
+            </div>
+        </div>
+
+        <span class="section-tag">Relevansi Masa Kini</span>
+        <h3 class="section-title">Pancasila di Era Digital</h3>
+        <div class="title-line"></div>
+
+        <div class="cards-grid">
+            <div class="pancasila-card">
+                <div class="card-number">01</div>
+                <div class="card-title">Etika Bermedia Sosial (Sila 2)</div>
+                <div class="card-desc">Menjunjung tinggi adab dan kemanusiaan dengan tidak melakukan cyberbullying, merendahkan orang lain, atau menyebar ujaran kebencian di ruang siber.</div>
+            </div>
+
+            <div class="pancasila-card">
+                <div class="card-number">02</div>
+                <div class="card-title">Kemanusiaan dan Empati Digital (Sila 2)</div>
+                <div class="card-desc">Memperlakukan sesama netizen sebagai manusia nyata yang memiliki perasaan, serta bijak dalam menyaring ketikan sebelum dikirim.</div>
+            </div>
+
+            <div class="pancasila-card">
+                <div class="card-number">03</div>
+                <div class="card-title">Demokrasi Deliberatif (Sila 4) </div>
+                <div class="card-desc">Mengutamakan musyawarah mufakat, menghargai argumen orang lain, dan berdiskusi secara sehat tanpa caci maki di ruang publik digital.</div>
+            </div>
+
+            <div class="pancasila-card">
+                <div class="card-number">04</div>
+                <div class="card-title">Meredam Egoisme Digital (Sila 4) </div>
+                <div class="card-desc">Menghindari budaya merasa paling benar sendiri, tidak menyerang opini pribadi orang lain, dan menggunakan bahasa yang santun saat berbeda pendapat.</div>
+            </div>
+        </div>
+
+        <span class="section-tag">Media Interaktif </span>
+        <h3 class="section-title">Simulasi Komentar Digital </h3>
+        <div class="title-line"></div>
+
+        <div class="simulation-section">
+            <div class="case-box">
+                <span class="case-author">@Kampus_Polmed_Hits</span>
+                <p class="case-text">"Gimana pendapat kalian tentang mahasiswa yang dapet beasiswa tapi gaya hidupnya flexing terus di kampus?"</p>
+            </div>
+            <textarea id="commentInput" placeholder="Tulis analisis atau opini Anda dengan bahasa yang beradab di sini..."></textarea>
+            <button class="btn-submit" onclick="analisisEtika()">Analisis Etika Berkomentar</button>
+            <div id="resultBox" class="result-box"></div>
+        </div>
+
+        <span class="section-tag">Tentang</span>
+        <h3 class="section-title">Profil Pembuat</h3>
+        <div class="title-line"></div>
+
+        <div class="profile-card">
+            <div class="profile-img-container">
+                <img class="profile-img" src="WhatsApp Image 2026-03-07 at 09.30.52.jpeg" alt="Foto Syahdan">
+                <div class="profile-name-tag">Syahdan</div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="profile-meta-header">Software Engineer · D4 Politeknik</div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">📞 +62 81376442976</div>
+                    <div class="contact-item">📧 syahdan@gmail.com</div>
+                    <div class="contact-item">📍 Jl. Di.pandjaitan No 68, Medan</div>
+                </div>
+
+                <div class="bio-text">
+                    Website <strong>Nusantara Bhineka</strong> adalah media pembelajaran interaktif tentang Pancasila sebagai nilai moral dan etika di era modern, dengan fokus kajian pada pelanggaran <strong>Sila II (Kemanusiaan yang Adil dan Beradab)</strong> dan <strong>Sila IV (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan...)</strong> di lingkungan kampus. Dibuat oleh mahasiswa D4 Teknologi Rekayasa Perangkat Lunak, Politeknik Negeri Medan.
+                </div>
+
+                <div class="sub-header">Skills & Teknologi</div>
+                <div class="sub-header" style="font-size:10px; color:var(--text-muted); margin-top:5px;">Programming</div>
+                <div class="tag-group">
+                    <div class="tag-item">C</div>
+                    <div class="tag-item">C++</div>
+                </div>
+                <div class="sub-header" style="font-size:10px; color:var(--text-muted); margin-top:5px;">Web Dev </div>
+                <div class="tag-group">
+                    <div class="tag-item">HTML</div>
+                    <div class="tag-item">CSS</div>
+                </div>
+
+                <div class="sub-header">Pendidikan</div>
+                <div class="timeline">
+                    <div class="timeline-item edu">
+                        <div class="timeline-title">D4 Teknologi Rekayasa Perangkat Lunak</div>
+                        <div class="timeline-subtitle edu-sub">Politeknik Negeri Medan</div>
+                        <div class="timeline-date">2025 — Sekarang</div>
+                    </div>
+                    <div class="timeline-item edu">
+                        <div class="timeline-title">SMK</div>
+                        <div class="timeline-subtitle edu-sub">SMK Panca Budi Medan</div>
+                        <div class="timeline-date">2022 — 2025</div>
+                    </div>
+                    <div class="timeline-item edu">
+                        <div class="timeline-title">SMP</div>
+                        <div class="timeline-subtitle edu-sub">SMP Panca Budi Medan</div>
+                        <div class="timeline-date">2019 — 2022</div>
+                    </div>
+                    <div class="timeline-item edu">
+                        <div class="timeline-title">SD</div>
+                        <div class="timeline-subtitle edu-sub">SD Negeri Percobaan</div>
+                        <div class="timeline-date">2013 — 2019</div>
+                    </div>
+                </div>
+            </div> 
+        </div> 
+
+        <div class="custom-quote-container">
+            <div class="quote-icon">“</div>
+            <blockquote class="modern-quote">
+                <p>"Pancasila bukan sekadar pajangan linimasa, melainkan kompas etika dalam setiap jemari yang mengetik di ruang siber."</p>
+                <cite>— Nusantara Bhineka, Etika Digital</cite>
+            </blockquote>
+        </div>
+
+    </div> 
+
+    <!-- STRUKTUR POP-UP MODAL VIDEO -->
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="tutupVideo()">&times;</span>
+            <div class="video-wrapper">
+                <video id="modalPlayer" controls>
+                    <source src="WhatsApp Video 2026-06-15 at 07.02.22.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung pemutaran video ini.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo-text">ID</span>
+                <h3>Nusantara Bhineka</h3>
+                <p>Dasar Negara • Pandangan Hidup • Pemersatu Bangsa</p>
+            </div>
+            <div class="footer-meta">
+                <h4>Kajian Etika Pancasila</h4>
+                <p>Penerapan Sila II & IV di Era Modern</p>
+                <span class="copyright">&copy; 2026 Tugas Kewarganegaraan.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('videoModal');
+        const modalPlayer = document.getElementById('modalPlayer');
+        const mainPlayer = document.getElementById('mainPagePlayer');
+
+        function bukaVideo() {
+            // Pause video depan dulu biar suaranya gak tabrakan
+            mainPlayer.pause();
+            
+            // Buka pop-up dan putar video pop-up
+            modal.classList.add('aktif');
+            modalPlayer.play();
+        }
+
+        function tutupVideo() {
+            modal.classList.remove('aktif');
+            modalPlayer.pause();
+            modalPlayer.currentTime = 0;
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                tutupVideo();
+            }
+        }
+
+        function analisisEtika() {
+            const inputTxt = document.getElementById('commentInput').value.toLowerCase();
+            const result = document.getElementById('resultBox');
+            const listToxic = ['bodoh', 'tolol', 'goblok', 'miskin', 'pamer', 'bacot', 'anjing', 'bego', 'sampah'];
+            
+            if(inputTxt.trim() === "") {
+                alert("Kolom tidak boleh kosong!");
+                return;
+            }
+
+            let ketemuToxic = false;
+            for(let kata of listToxic) {
+                if(inputTxt.includes(kata)) {
+                    ketemuToxic = true;
+                    break;
+                }
+            }
+
+            result.style.display = "block";
+            if(ketemuToxic) {
+                result.className = "result-box toxic";
+                result.innerHTML = "⚠️ <strong>Evaluasi: Melanggar Etika Digital!</strong><br>Komentar mengandung ujaran kebencian/merendahkan martabat orang lain. Tindakan ini tidak mencerminkan nilai Sila 2 (Kemanusiaan) dan merusak forum diskusi sehat (Sila 4).";
+            } else {
+                result.className = "result-box positive";
+                result.innerHTML = "🇮🇩 <strong>Evaluasi: Sesuai Nilai Pancasila!</strong><br>Komentar Anda beradab, menggunakan bahasa yang baik, dan menghargai ruang diskusi. Terima kasih telah menjaga kesantunan digital sesuai esensi Pancasila.";
+            }
+        }
+    </script>
+</body>
+</html>

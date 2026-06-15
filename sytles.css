@@ -1,0 +1,602 @@
+:root {
+    /* 1. Warna Utama (Ganti merahnya ke tone lain biar gak copas banget) */
+    --primary-red: #991b1b;   /* Coba ganti ke Red-Crimson yang lebih gelap/gelap elegan */
+    --hover-red: #7f1d1d;     /* Warna merah saat kursor menyentuh tombol */
+    
+    /* 2. Warna Latar Belakang (Background) */
+    --bg-light: #ffffff;      /* Warna dasar putih untuk kartu/box */
+    --bg-gray: #f1f5f9;       /* Warna abu-abu tipis untuk background dasar halaman web */
+    
+    /* 3. Warna Teks */
+    --text-dark: #0f172a;     /* Warna teks utama (Hitam-biru gelap modern, bukan hitam pekat) */
+    --text-muted: #64748b;    /* Warna teks sekunder/keterangan yang agak pudar */
+    --border-color: #cbd5e1;  /* Warna garis pembatas tipis */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+    background-color: var(--primary-red);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 200; /* Berada di atas kontainer utama */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.nav-title h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.nav-title p {
+    font-size: 10px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+/* HAMBURGER MENU BUTTON (Tiga Garis) */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 210;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+    transition: 0.3s ease;
+}
+
+/* MENU SIDEBAR HALF-PAGE (Ubah Warna & Ukuran jadi Half) */
+.nav-overlay {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Sembunyi di luar layar kanan */
+    width: 280px; /* Setengah halaman (Lebar Sidebar) */
+    height: 100vh;
+    background-color: #ffffff; /* Mengubah background menjadi putih bersih */
+    z-index: 250;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15); /* Bayangan halus di sisi kiri */
+    transition: right 0.3s ease-in-out; /* Animasi geser yang mulus */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Aktif ketika menu dibuka */
+.nav-overlay.open {
+    right: 0; /* Geser masuk ke dalam layar */
+}
+
+/* Header di dalam menu untuk menaruh tombol X */
+.overlay-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.close-btn {
+    font-size: 22px;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 5px 10px;
+}
+
+.close-btn:hover {
+    color: var(--primary-red);
+}
+
+/* List Menu Navigasi */
+.overlay-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start; /* Rata kiri agar lebih rapi */
+    padding-left: 10px;
+}
+
+.overlay-menu-list a {
+    color: var(--text-dark); /* Warna teks utama (gelap) */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9; /* Garis pembatas tipis antar menu */
+}
+
+.overlay-menu-list a:hover {
+    color: var(--primary-red); /* Berubah merah saat disorot pointer */
+    padding-left: 5px; /* Efek bergeser sedikit saat di-hover */
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.section-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-red);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.section-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.title-line {
+    width: 40px;
+    height: 4px;
+    background-color: var(--primary-red);
+    margin-bottom: 28px;
+    border-radius: 2px;
+}
+
+/* DAFTAR VIDEO */
+.video-list {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.video-list-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.video-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.video-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.video-info-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.play-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #fca5a5;
+    background-color: #fef2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-red);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.video-text-meta h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.video-text-meta p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.video-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-desc {
+    padding: 6px 14px;
+    border: 1px solid #fca5a5;
+    background: white;
+    color: var(--primary-red);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.btn-play {
+    padding: 6px 14px;
+    background: var(--primary-red);
+    border: none;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+/* CARDS GRID */
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 44px;
+}
+
+.pancasila-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-number {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 32px;
+    font-weight: 800;
+    color: #f1f5f9;
+    line-height: 1;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-red);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+}
+
+/* MEDIA INTERAKTIF SIMULASI */
+.simulation-section {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 44px;
+}
+
+.case-box {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--primary-red);
+}
+
+.case-author {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.case-text {
+    font-size: 14px;
+    color: #334155;
+    margin: 0;
+}
+
+textarea {
+    width: 100%;
+    height: 95px;
+    padding: 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    resize: none;
+    box-sizing: border-box;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 3px rgba(179, 38, 38, 0.1);
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--text-dark);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #0f172a;
+}
+
+.result-box {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 8px;
+    display: none;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.toxic { background-color: #fef2f2; color: #991b1b; border: 1px solid #fee2e2; }
+.positive { background-color: #f0fdf4; color: #166534; border: 1px solid #dcfce7; }
+
+/* PROFIL PEMBUAT & PORTOFOLIO */
+.profile-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.profile-img-container {
+    position: relative;
+    width: 100%;
+    height: 420px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name-tag {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.profile-details {
+    padding: 24px;
+}
+
+.profile-meta-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-red);
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bio-text {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 24px;
+    text-align: justify;
+}
+
+.bio-text strong {
+    color: var(--primary-red);
+}
+
+/* SKILLS & TIMELINE */
+.sub-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-red);
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag-item {
+    background-color: #fff5f5;
+    color: var(--primary-red);
+    border: 1px solid rgba(179,38,38,0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid #e2e8f0;
+    margin-top: 14px;
+    margin-bottom: 24px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--primary-red);
+}
+
+.timeline-item.edu::before {
+    background-color: #b45309;
+}
+
+.timeline-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.timeline-subtitle {
+    font-size: 12px;
+    color: var(--primary-red);
+    font-weight: 600;
+}
+
+.timeline-subtitle.edu-sub {
+    color: #b45309;
+}
+
+.timeline-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.timeline-desc {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 4px;
+}
+
+.quote-box {
+    background-color: #fff5f5;
+    border-left: 4px solid var(--primary-red);
+    padding: 16px;
+    border-radius: 4px;
+    font-style: italic;
+    font-size: 13px;
+    color: #334155;
+    margin-top: 24px;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--primary-red);
+    color: white;
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 12px;
+}
+
+footer .footer-logo {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+footer p {
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    .profile-img-container { height: 340px; }
+    .video-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .video-buttons { width: 100%; }
+    .btn-desc, .btn-play { flex: 1; text-align: center; justify-content: center; }
+}
